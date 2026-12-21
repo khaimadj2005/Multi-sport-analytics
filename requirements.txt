@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+requests
+beautifulsoup4
+pandas
+numpy
+scikit-learn
+nba_api
+tzdata
