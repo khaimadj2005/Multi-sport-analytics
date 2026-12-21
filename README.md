@@ -90,3 +90,9 @@ A full-stack sports analytics and player prop modeling application for **NBA**, 
 ---
 
 *Built for analytical research and educational purposes.*
+<img width="1125" height="625" alt="image" src="https://github.com/user-attachments/assets/9d51998b-5400-4efb-9631-be006d9823d3" />
+<img width="1064" height="622" alt="image" src="https://github.com/user-attachments/assets/9a3ee23a-5354-45da-b6ac-d36ac34dbb8f" />
+<img width="1008" height="258" alt="image" src="https://github.com/user-attachments/assets/99884206-2e74-4885-bd55-6368f87027e2" />
+
+
+
