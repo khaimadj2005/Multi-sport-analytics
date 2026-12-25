@@ -39,6 +39,8 @@
     .avatar img { width:100%; height:100%; object-fit:cover; }
     .jersey-badge { background:linear-gradient(135deg,#1d4ed8,#7c3aed); color:#fff; font-weight:900; font-size:.9rem; padding:3px 9px; border-radius:8px; }
     .pos-badge { background:var(--panel2); border:1px solid var(--border); color:var(--muted); font-size:.76rem; font-weight:700; padding:3px 8px; border-radius:7px; }
+    .shift-badge { background:rgba(245,158,11,.18); border:1px solid rgba(245,158,11,.55); color:#fde68a; font-size:.75rem; font-weight:800; padding:4px 9px; border-radius:8px; }
+    .shift-badge.steady { background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.4); color:#86efac; }
     .grade-pill { font-size:1rem; font-weight:900; padding:6px 13px; border-radius:10px; letter-spacing:.4px; }
     .grade-ALIGNED { background:rgba(34,197,94,.2); border:1px solid rgba(34,197,94,.6); color:#86efac; }
     .grade-CAUTION { background:rgba(245,158,11,.2); border:1px solid rgba(245,158,11,.6); color:#fde68a; }
@@ -87,8 +89,10 @@
     .scout-add { display:flex; gap:6px; margin-top:9px; }
     .scout-add input { flex:1; background:rgba(11,14,20,.75); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:7px 10px; font-size:.82rem; }
     .btn-sm { background:var(--accent); border:none; color:#fff; border-radius:8px; padding:7px 12px; font-weight:700; font-size:.78rem; cursor:pointer; }
+    .btn-ghost { background:var(--panel2); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:6px 10px; font-weight:700; font-size:.76rem; cursor:pointer; }
+    .btn-ghost:hover { border-color:var(--accent); }
     .btn-orange { background:linear-gradient(135deg,#f97316,#ea580c); border:none; color:#fff; border-radius:8px; padding:7px 12px; font-weight:800; font-size:.78rem; cursor:pointer; }
-    .scout-list { margin-top:8px; display:flex; flex-direction:column; gap:5px; max-height:130px; overflow-y:auto; }
+    .scout-list { margin-top:8px; display:flex; flex-direction:column; gap:5px; max-height:140px; overflow-y:auto; }
     .scout-item { background:rgba(11,14,20,.72); border:1px solid rgba(255,255,255,.07); border-radius:7px; padding:6px 9px; font-size:.8rem; display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .scout-del { background:transparent; border:none; color:var(--muted); cursor:pointer; font-weight:800; }
     .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
@@ -120,14 +124,17 @@
     .ufc-picker-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
     .ufc-picker { position:relative; min-width:210px; flex:1; }
     .ufc-picker input { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:9px 11px; border-radius:8px; font-size:.86rem; }
-    .tot-header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:14px; background:rgba(11,14,20,.72); border:1px solid var(--border); border-radius:12px; margin-bottom:12px; }
+    .tot-header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:14px; background:rgba(11,14,20,.72); border:1px solid var(--border); border-radius:12px; margin-bottom:10px; }
     .tot-fighter { display:flex; align-items:center; gap:12px; }
     .tot-fighter.right { justify-content:flex-end; text-align:right; }
     .tot-pic { width:64px; height:64px; border-radius:50%; background:var(--panel2); border:2px solid var(--border); overflow:hidden; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.05rem; color:var(--muted); flex-shrink:0; }
     .tot-pic img { width:100%; height:100%; object-fit:cover; object-position:top; }
-    .tot-flag { display:inline-flex; align-items:center; gap:5px; font-size:.74rem; color:var(--muted); margin-top:3px; }
+    .tot-flag { display:inline-flex; align-items:center; gap:6px; font-size:.76rem; color:var(--muted); margin-top:4px; flex-wrap:wrap; }
     .tot-flag img { width:18px; height:12px; object-fit:cover; border-radius:2px; }
+    .ml-pill { background:var(--panel2); border:1px solid var(--border); color:#eef2f9; font-weight:900; font-size:.78rem; padding:2px 8px; border-radius:6px; }
+    .ml-pill.shifted { border-color:rgba(245,158,11,.7); background:rgba(245,158,11,.18); color:#fde68a; }
     .tot-vs { font-weight:900; font-size:.78rem; color:#f97316; background:rgba(249,115,22,.12); border:1px solid rgba(249,115,22,.4); padding:5px 10px; border-radius:999px; white-space:nowrap; }
+    .odds-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:10px 12px; background:rgba(11,14,20,.65); border:1px solid var(--border); border-radius:10px; margin-bottom:12px; }
     .tape-row { display:grid; grid-template-columns:1fr 165px 1fr; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.05); font-size:.88rem; }
     .tape-a { text-align:right; font-weight:800; } .tape-m { text-align:center; color:var(--muted); font-size:.74rem; text-transform:uppercase; letter-spacing:.4px; } .tape-b { text-align:left; font-weight:800; }
     .cmp-table { width:100%; border-collapse:collapse; margin-top:8px; font-size:.82rem; }
@@ -142,7 +149,7 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span>Multi-Sport Prop Engine</span><span class="badge-fire">Analyzer × Grader</span></div>
+    <div class="brand"><span>Multi-Sport Prop Engine</span><span class="badge-fire">Live Odds × Grader</span></div>
     <div class="sport-tabs">
       <button class="sport-btn active" onclick="switchSport('NBA', this)">NBA</button>
       <button class="sport-btn" onclick="switchSport('NFL', this)">NFL</button>
@@ -233,7 +240,7 @@
           </div>
           <div class="quick" style="margin:9px 0 0" id="flagRow"></div>
           <div class="scout-add">
-            <input id="scoutInput" type="text" placeholder='Type note (e.g., "Over his prop last 6 games" or "Heavy winds 20 mph")...' onkeydown="if(event.key==='Enter')addScoutNote()" />
+            <input id="scoutInput" type="text" placeholder='Type report (e.g., "Rumored injury", "Over prop last 6 games", "Heavy winds 20 mph")...' onkeydown="if(event.key==='Enter')addScoutNote()" />
             <button class="btn-sm" onclick="addScoutNote()">+ Add</button>
           </div>
           <div class="scout-list" id="scoutList"></div>
@@ -301,15 +308,18 @@
       </div>
     </div>
 
-    <div id="emptyMsg" class="card placeholder">Search any player above—or pick a quick player—to load live box scores, Player vs. Team history, and the Scouting Analyzer.</div>
+    <div id="emptyMsg" class="card placeholder">Search any player above—or pick a quick player—to load live box scores, shifting sportsbook lines, H2H history, and the Scouting Analyzer.</div>
   </div>
 
   <!-- UFC MATCHUP GRADER VIEW -->
   <div id="view-UFC" style="display:none;">
     <div class="card">
       <div class="row-between" style="margin-bottom:10px;">
-        <strong>Upcoming UFC Cards &amp; Fights Dropdown</strong>
-        <span class="sub">Live ESPN MMA Tale of the Tape, Headshots, Flags &amp; Bout Logs</span>
+        <div>
+          <strong>Upcoming UFC Cards &amp; Fights (240-Day Auto-Updating Schedule)</strong>
+          <div class="sub" id="ufcCatalogTime">Auto-checks ESPN every 15 min for newly announced cards</div>
+        </div>
+        <button class="btn-ghost" onclick="loadUFCCatalog(true)">↻ Refresh Events</button>
       </div>
       <div style="margin-bottom:12px;">
         <div class="k" style="margin-bottom:5px;">Quick Select Any Upcoming Bout (All Scheduled Cards)</div>
@@ -342,12 +352,12 @@
             <div id="ufcDropB" class="dropdown"></div>
           </div>
           <select id="ufcRounds" class="sel" onchange="state.ufcRounds=Number(this.value);refreshUFCMatchup(false)"><option value="3">3 Rds</option><option value="5">5 Rds</option></select>
-          <button class="btn-orange" onclick="refreshUFCMatchup(true)">Grade Matchup</button>
+          <button class="btn-orange" onclick="refreshUFCMatchup(true, false)">Grade Matchup</button>
         </div>
       </div>
     </div>
 
-    <div id="ufcLoadingBar" class="loading-bar">Fetching live ESPN MMA Tale of the Tape &amp; bout logs...</div>
+    <div id="ufcLoadingBar" class="loading-bar">Fetching live ESPN MMA Tale of the Tape, shifting odds &amp; bout logs...</div>
 
     <div id="ufcMatchupBox" style="display:none;">
       <div class="verdict-bar" id="ufcGradeBar">
@@ -360,9 +370,10 @@
         </div>
       </div>
 
-      <!-- ESPN-STYLE TALE OF THE TAPE CARD (HEADSHOTS, FLAGS, HEIGHT, WEIGHT, STATS) -->
+      <!-- ESPN-STYLE TALE OF THE TAPE + LIVE SHIFTING ODDS BAR -->
       <div class="card">
         <div class="tot-header" id="totHeader"></div>
+        <div class="odds-bar" id="ufcOddsBar"></div>
         <div id="tapeBody"></div>
         <div class="sub" id="ufcSources" style="margin-top:10px;text-align:center;">—</div>
       </div>
@@ -384,8 +395,8 @@
 
         <div class="human-card">
           <div class="row-between">
-            <strong>Human Win Probability (Tape + Ring Rust)</strong>
-            <label style="font-size:.74rem;color:var(--muted)"><input type="checkbox" id="ufcAutoSync" checked onchange="refreshUFCMatchup(false)" /> Auto-calc from Tape</label>
+            <strong>Human Win Probability (Reports + Tape + Ring Rust)</strong>
+            <label style="font-size:.74rem;color:var(--muted)"><input type="checkbox" id="ufcAutoSync" checked onchange="refreshUFCMatchup(false)" /> Auto-calc from Reports</label>
           </div>
           <div class="row-between" style="margin-top:8px;">
             <div><div class="k">Human Prob (<span id="ufcHumNameA">A</span>)</div><div class="v green" id="ufcHumValA">—</div></div>
@@ -403,10 +414,14 @@
         </div>
       </div>
 
+      <!-- UPGRADED DUAL-FIGHTER SCOUTING REPORT ANALYZER -->
       <div class="card">
         <div class="row-between" style="margin-bottom:10px;">
-          <strong>Dual-Fighter Tape Scouting (Toggle Factors &amp; Add Notes for BOTH Fighters)</strong>
-          <span class="sub">Red penalizes · Green boosts · Updates Matchup Grade live</span>
+          <div>
+            <strong>Dual-Fighter Scouting Report Analyzer (Type Reports &amp; Toggle Tags)</strong>
+            <div class="sub">Try: "more technical striker", "striking advantage", "nervous body language at press conference", "rumored injury", "short notice"</div>
+          </div>
+          <button class="btn-orange" onclick="refreshUFCMatchup(false, false)">Analyze Reports</button>
         </div>
         <div class="dual-grid" style="margin-bottom:0;">
           <div class="fighter-tape-box">
@@ -414,28 +429,30 @@
             <div class="sub" id="actNoteA" style="margin-top:4px;">—</div>
             <div class="quick" style="margin:9px 0 0" id="ufcFlagsA"></div>
             <div class="scout-add">
-              <input id="ufcNoteInA" type="text" placeholder="Add tape note for Fighter A..." onkeydown="if(event.key==='Enter')addFighterNote('a')" />
+              <input id="ufcNoteInA" type="text" placeholder='Report for Fighter A (e.g., "More technical striker", "Rumored injury")...' onkeydown="if(event.key==='Enter')addFighterNote('a')" />
               <button class="btn-sm" onclick="addFighterNote('a')">+ Add</button>
             </div>
             <div class="scout-list" id="ufcNotesA"></div>
+            <div class="sig-list" id="ufcSignalsA"></div>
           </div>
           <div class="fighter-tape-box">
             <div class="row-between"><strong style="font-size:1rem" id="tapeHeadB">Fighter B</strong><span class="pos-badge" id="actBadgeB">—</span></div>
             <div class="sub" id="actNoteB" style="margin-top:4px;">—</div>
             <div class="quick" style="margin:9px 0 0" id="ufcFlagsB"></div>
             <div class="scout-add">
-              <input id="ufcNoteInB" type="text" placeholder="Add tape note for Fighter B..." onkeydown="if(event.key==='Enter')addFighterNote('b')" />
+              <input id="ufcNoteInB" type="text" placeholder='Report for Fighter B (e.g., "Bad body language at press conference")...' onkeydown="if(event.key==='Enter')addFighterNote('b')" />
               <button class="btn-sm" onclick="addFighterNote('b')">+ Add</button>
             </div>
             <div class="scout-list" id="ufcNotesB"></div>
+            <div class="sig-list" id="ufcSignalsB"></div>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <strong>Numbers vs. Human Comparison Breakdown</strong>
+        <strong>Numbers vs. Human vs. Live Market Comparison</strong>
         <table class="cmp-table">
-          <thead><tr><th>Factor</th><th>What Numbers See</th><th>What Human / Context Sees</th><th>Edge</th></tr></thead>
+          <thead><tr><th>Factor</th><th>What Numbers / Market See</th><th>What Human / Reports See</th><th>Edge</th></tr></thead>
           <tbody id="ufcCmpBody"></tbody>
         </table>
       </div>
@@ -485,6 +502,7 @@ const ALL_NBA_TEAMS = [
 ];
 const TEAM_ALIAS = {WAS:"WSH",JAC:"JAX",LA:"LAR",STL:"LAR",SD:"LAC",OAK:"LV",GSW:"GS",NOP:"NO",NYK:"NY",SAS:"SA",UTA:"UTAH",PHO:"PHX",BRK:"BKN"};
 function normTeam(t){ const u=String(t||"").toUpperCase(); return TEAM_ALIAS[u]||u; }
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
 const NBA_MARKETS = [
   {k:"PTS",l:"PTS",fn:g=>g.pts},{k:"REB",l:"REB",fn:g=>g.reb},{k:"AST",l:"AST",fn:g=>g.ast},
@@ -513,6 +531,7 @@ const UFC_TAG_DEFS = [
 const state = {
   sport:"NBA", slate:null, selGameIdx:null, player:null, source:"", games:[], pred:null,
   stat:"PTS", side:"LESS", line:20.5, win:10, loc:"all", opp:"all", h2hOpp:"", selId:null, flags:[],
+  propWatch:false, ufcWatch:false,
   ufcCatalog:null, ufcCardBouts:[], ufcCornerHits:{a:[], b:[]}, ufcGlobalHits:[],
   ufcA:"", ufcB:"", ufcRounds:5, ufcData:null, ufcReqSeq:0, ufcFlagsA:[], ufcFlagsB:[], ufcChartSide:"a"
 };
@@ -558,8 +577,8 @@ async function loadActiveSlate(){
     document.getElementById("slatePlayersArea").style.display="none";
     document.getElementById("slateGames").innerHTML = res.games.map((g,i)=>`
       <button class="game-pill ${state.selGameIdx===i?'active':''}" onclick="selectSlateGame(${i})">
-        <div style="font-weight:800;font-size:.86rem">${g.short_name}</div>
-        <div class="sub">${g.status}</div>
+        <div style="font-weight:800;font-size:.86rem">${esc(g.short_name)}</div>
+        <div class="sub">${esc(g.status)}</div>
       </button>`).join("");
   } catch { card.style.display="none"; }
 }
@@ -572,16 +591,16 @@ function selectSlateGame(idx){
   area.style.display = "flex";
   const defaultStat = state.sport==="NBA" ? "PTS" : "PASS_YDS";
   const propBtn = g.odds_event_id ? `<button class="btn-orange" onclick="loadGameLiveProps('${g.odds_event_id}','${defaultStat}')">Load Live ${defaultStat} Props</button>` : "";
-  const leaderBtns = (g.leaders||[]).map(p=>`<button class="chip" onclick="loadPlayer('${p.id}')">${p.name} (${p.team})</button>`).join("");
-  area.innerHTML = `<span class="k">Active (${g.short_name}):</span>${leaderBtns}${propBtn}<div id="gamePropList" style="width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>`;
+  const leaderBtns = (g.leaders||[]).map(p=>`<button class="chip" onclick="loadPlayer('${p.id}')">${esc(p.name)} (${esc(p.team)})</button>`).join("");
+  area.innerHTML = `<span class="k">Active (${esc(g.short_name)}):</span>${leaderBtns}${propBtn}<div id="gamePropList" style="width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>`;
 }
 
 async function loadGameLiveProps(oddsEventId, stat){
   const box = document.getElementById("gamePropList");
   box.innerHTML = `<span class="sub">Fetching live sportsbook prop board...</span>`;
   const data = await (await fetch(`/api/${state.sport.toLowerCase()}/game-props/${oddsEventId}?stat=${stat}`)).json();
-  if(data.error || !data.players?.length){ box.innerHTML = `<span class="sub">${data.error || "No live props posted yet."}</span>`; return; }
-  box.innerHTML = data.players.map(p=>`<button class="book-pill" onclick="searchAndLoadPlayer('${p.name.replace(/'/g,"\\'")}', ${p.line}, '${data.stat}')"><strong>${p.name}</strong> · ${p.line} <span class="sub">(${p.book} ${p.odds})</span></button>`).join("");
+  if(data.error || !data.players?.length){ box.innerHTML = `<span class="sub">${esc(data.error || "No live props posted yet.")}</span>`; return; }
+  box.innerHTML = data.players.map(p=>`<button class="book-pill" onclick="searchAndLoadPlayer('${p.name.replace(/'/g,"\\'")}', ${p.line}, '${data.stat}')"><strong>${esc(p.name)}</strong> · ${p.line} <span class="sub">(${esc(p.book)} ${esc(p.odds)})</span></button>`).join("");
 }
 
 async function searchAndLoadPlayer(name, presetLine, presetStat){
@@ -600,13 +619,13 @@ sIn.addEventListener("input", ()=>{
       const res=await (await fetch(`/api/ufc/search?q=${encodeURIComponent(q)}`)).json();
       state.ufcGlobalHits = res.fighters || [];
       let html="";
-      (res.cards||[]).forEach(c=>{ html+=`<div class="dd-item" onclick="dd.classList.remove('open');document.getElementById('ufcCardSelect').value='${c.id}';expandUFCCard('${c.id}')"><span>📅 ${c.name}</span><span class="sub">${c.date}</span></div>`; });
-      state.ufcGlobalHits.forEach((f,i)=>{ html+=`<div class="dd-item" onclick="pickGlobalUFCFighter(${i})"><span>🥊 ${f.name} (Set Fighter A)</span><span class="sub">${f.division} · ${f.record}</span></div>`; });
+      (res.cards||[]).forEach(c=>{ html+=`<div class="dd-item" onclick="dd.classList.remove('open');document.getElementById('ufcCardSelect').value='${c.id}';expandUFCCard('${c.id}')"><span>📅 ${esc(c.name)}</span><span class="sub">${esc(c.date)}</span></div>`; });
+      state.ufcGlobalHits.forEach((f,i)=>{ html+=`<div class="dd-item" onclick="pickGlobalUFCFighter(${i})"><span>🥊 ${esc(f.name)} (Set Fighter A)</span><span class="sub">${esc(f.division)} · ${esc(f.record)}</span></div>`; });
       dd.innerHTML = html || `<div class="dd-item">No match</div>`;
       dd.classList.add("open");
     } else {
       const list=await (await fetch(`/api/${state.sport.toLowerCase()}/search?q=${encodeURIComponent(q)}`)).json();
-      dd.innerHTML = list.length ? list.map(p=>`<div class="dd-item" onclick="pickPlayer('${p.id}','${p.name.replace(/'/g,"\\'")}')"><span>${p.name}</span><span class="sub">${p.sub||""}</span></div>`).join("") : `<div class="dd-item">No match</div>`;
+      dd.innerHTML = list.length ? list.map(p=>`<div class="dd-item" onclick="pickPlayer('${p.id}','${p.name.replace(/'/g,"\\'")}')"><span>${esc(p.name)}</span><span class="sub">${esc(p.sub||"")}</span></div>`).join("") : `<div class="dd-item">No match</div>`;
       dd.classList.add("open");
     }
   }, 160);
@@ -694,7 +713,7 @@ function addScoutNote(){
 function delScoutNote(i){ const arr=getNotes(scoutKey()); arr.splice(i,1); localStorage.setItem(scoutKey(), JSON.stringify(arr)); renderScoutList(); runScoutingAnalyzer(); }
 function renderScoutList(){
   const arr=getNotes(scoutKey());
-  document.getElementById("scoutList").innerHTML = arr.length ? arr.map((n,i)=>`<div class="scout-item"><span>• ${n.txt} <span class="sub">(${n.ts})</span></span><button class="scout-del" onclick="delScoutNote(${i})">✕</button></div>`).join("") : `<div class="sub">Add notes (e.g., "Over his prop last 6 games" or "Heavy winds 20 mph") and click Run Analyzer.</div>`;
+  document.getElementById("scoutList").innerHTML = arr.length ? arr.map((n,i)=>`<div class="scout-item"><span>• ${esc(n.txt)} <span class="sub">(${esc(n.ts)})</span></span><button class="scout-del" onclick="delScoutNote(${i})">✕</button></div>`).join("") : `<div class="sub">Add notes (e.g., "Over his prop last 6 games" or "Heavy winds 20 mph") and click Run Analyzer.</div>`;
 }
 
 function filterChartToH2H(){
@@ -716,7 +735,7 @@ function renderH2H(){
   document.getElementById("h2hStatCol").textContent = state.stat;
 
   if(!h2hGames.length){
-    document.getElementById("h2hSummary").innerHTML = `<div class="sub">0 recorded games vs. ${oppName} in the loaded seasons.</div>`;
+    document.getElementById("h2hSummary").innerHTML = `<div class="sub">0 recorded games vs. ${esc(oppName)} in the loaded seasons.</div>`;
     document.getElementById("h2hTableBody").innerHTML = ""; return;
   }
 
@@ -729,7 +748,7 @@ function renderH2H(){
   document.getElementById("h2hSummary").innerHTML = `
     <div class="mini-box"><div class="k">H2H Hit Rate (${state.side} ${state.line})</div><div class="v ${pct>=60?'green':pct<=40?'red':'amber'}">${pct}%</div><div class="sub">${h} of ${h2hGames.length} games${p?` (${p} push)`:''}</div></div>
     <div class="mini-box"><div class="k">H2H ${state.stat} Avg</div><div class="v blue">${avg.toFixed(1)}</div><div class="sub">${avg-state.line>=0?'+':''}${(avg-state.line).toFixed(1)} vs line</div></div>
-    <div class="mini-box"><div class="k">H2H High / Low</div><div class="v">${Math.max(...vals)} / ${Math.min(...vals)}</div><div class="sub">Range vs. ${opp}</div></div>
+    <div class="mini-box"><div class="k">H2H High / Low</div><div class="v">${Math.max(...vals)} / ${Math.min(...vals)}</div><div class="sub">Range vs. ${esc(opp)}</div></div>
     <div class="mini-box"><div class="k">Meetings Loaded</div><div class="v">${h2hGames.length} GP</div><div class="sub">${state.sport==='NFL'?'Last 6 seasons':'Last 3 seasons'}</div></div>`;
 
   document.getElementById("h2hTableBody").innerHTML = h2hGames.map(g => {
@@ -739,8 +758,13 @@ function renderH2H(){
     const boxLine = state.sport==="NFL"
       ? `Pass: ${g.comp}/${g.pass_att}, ${g.pass_yds}y (${g.pass_td} TD) · Rush: ${g.carries}/${g.rush_yds}y · Rec: ${g.rec}/${g.targets}, ${g.rec_yds}y`
       : `${g.min}m · ${g.pts} PTS, ${g.reb} REB, ${g.ast} AST · FG ${g.fgm}-${g.fga} · 3PT ${g.fg3m}-${g.fg3a}`;
-    return `<tr><td><strong>${g.date}</strong> <span class="sub">(${g.season||""})</span></td><td>${g.matchup} <span class="sub">(${g.wl})</span></td><td><strong style="font-size:.95rem">${v}</strong></td><td><span class="h2h-badge ${badgeCls}">${badgeTxt}</span></td><td class="sub" style="color:#cbd5e1">${boxLine}</td></tr>`;
+    return `<tr><td><strong>${esc(g.date)}</strong> <span class="sub">(${esc(g.season||"")})</span></td><td>${esc(g.matchup)} <span class="sub">(${esc(g.wl)})</span></td><td><strong style="font-size:.95rem">${v}</strong></td><td><span class="h2h-badge ${badgeCls}">${badgeTxt}</span></td><td class="sub" style="color:#cbd5e1">${esc(boxLine)}</td></tr>`;
   }).join("");
+}
+
+async function forceRefreshPropOdds(){
+  await fetch("/api/props/refresh-odds", {method:"POST"});
+  await refreshPredict(true);
 }
 
 async function refreshPredict(allowAutoSync=false){
@@ -763,9 +787,30 @@ async function refreshPredict(allowAutoSync=false){
   const top=(ml.top_drivers||[])[0];
   document.getElementById("mlDriver").textContent = top ? `${top.feature} (${top.impact})` : "—";
   document.getElementById("mlSigma").textContent = ml.residual_std ? `Residual σ: ±${ml.residual_std}` : "";
+
   const dot = sportsbooks.is_live ? `<span class="live-dot dot-green"></span>` : `<span class="live-dot dot-amber"></span>`;
-  document.getElementById("booksStrip").innerHTML = `<span class="k">${dot}${sportsbooks.mode}:</span>` +
-    (sportsbooks.books||[]).map(b=>`<button class="book-pill" onclick="applyBookLine(${b.line})"><strong>${b.book}:</strong> ${b.line} <span class="sub">${b.odds}</span></button>`).join("");
+  document.getElementById("booksStrip").innerHTML = `
+    <span class="k">${dot}${esc(sportsbooks.mode)}:</span>
+    ${(sportsbooks.books||[]).map(b=>`<button class="book-pill" onclick="applyBookLine(${b.line})"><strong>${esc(b.book)}:</strong> ${b.line} <span class="sub">${esc(b.odds)}</span></button>`).join("")}
+    <span id="propShiftBadge"></span>
+    <span style="margin-left:auto;display:inline-flex;gap:8px;align-items:center;">
+      <label style="font-size:.74rem;color:var(--muted);cursor:pointer"><input type="checkbox" ${state.propWatch?"checked":""} onchange="state.propWatch=this.checked" /> Live Watch (5m)</label>
+      <button class="btn-ghost" onclick="forceRefreshPropOdds()">↻ Refresh Odds</button>
+    </span>`;
+
+  // Track live sportsbook line shifts in SQLite
+  const trackedLine = sportsbooks.prizepicks_live_line || (sportsbooks.books && sportsbooks.books[0]?.line);
+  if(sportsbooks.is_live && trackedLine){
+    try {
+      const sh = await (await fetch("/api/props/track-shift", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({sport:state.sport, player_name:state.player.name, stat:state.stat, line:Number(trackedLine)})
+      })).json();
+      const el = document.getElementById("propShiftBadge");
+      if(el) el.innerHTML = `<span class="shift-badge ${sh.shifted?'':'steady'}">${sh.shifted?'⚡ Line Shift: ':'● '}${esc(sh.label)}</span>`;
+    } catch {}
+  }
+
   renderChart(); renderH2H(); runScoutingAnalyzer();
 }
 
@@ -786,7 +831,7 @@ async function runScoutingAnalyzer(){
   document.getElementById("humVal").textContent = `${res.human_prob}%`;
   if(autoCalc) document.getElementById("humSlider").value = Math.round(res.human_prob);
   document.getElementById("detectedSignals").innerHTML = res.signals.length ? res.signals.map(s=>`
-    <div class="sig-item"><strong style="color:${s.delta_selected>=0?'#86efac':'#fca5a5'}">${s.source} (${s.delta_selected>=0?'+':''}${s.delta_selected}% on ${res.side})</strong><div class="sub">${s.reason}</div></div>`).join("") : `<div class="sub" style="margin-top:6px;">Analyzer neutral (50%) — add notes or click tags above.</div>`;
+    <div class="sig-item"><strong style="color:${s.delta_selected>=0?'#86efac':'#fca5a5'}">${esc(s.source)} (${s.delta_selected>=0?'+':''}${s.delta_selected}% on ${res.side})</strong><div class="sub">${esc(s.reason)}</div></div>`).join("") : `<div class="sub" style="margin-top:6px;">Analyzer neutral (50%) — add notes or click tags above.</div>`;
   const vb = document.getElementById("verdictBar"); vb.className = `verdict-bar verdict-${res.caution_level}`;
   const gr = document.getElementById("verdictGrade"); gr.className = `grade-pill grade-${res.caution_level}`; gr.textContent = `Grade: ${res.grade}`;
   document.getElementById("verdictBadge").textContent = `${res.status_badge} · ${res.verdict}`;
@@ -794,7 +839,7 @@ async function runScoutingAnalyzer(){
   document.getElementById("vHum").textContent = `${res.human_prob}%`;
   document.getElementById("vBlend").textContent = `${res.blended_prob}%`;
   document.getElementById("vGap").textContent = `${res.divergence_gap}%`;
-  document.getElementById("cautionList").innerHTML = (res.cautions||[]).map(c=>`<div class="caution-item">⚠️ ${c}</div>`).join("");
+  document.getElementById("cautionList").innerHTML = (res.cautions||[]).map(c=>`<div class="caution-item">⚠️ ${esc(c)}</div>`).join("");
 }
 
 function renderHeader(){
@@ -855,47 +900,51 @@ function renderChart(){
   chart.forEach(g=>{
     const v=getVal(g), res=evalRes(v,state.line,state.side), hp=Math.max(2,(v/maxV)*100);
     html+=`<div class="bar-col ${g.game_id===state.selId?'sel':''}" onclick="state.selId='${g.game_id}';renderChart()" onmouseenter="state.selId='${g.game_id}';renderChart()"><div style="font-size:.76rem;font-weight:800;margin-bottom:3px">${v}</div><div class="bar ${res}" style="height:${hp}%"></div></div>`;
-    xHtml+=`<div class="x-lbl"><strong>${g.is_home?'vs':'@'} ${g.opp}</strong>${g.date.replace(/, \d{4}/,'')}</div>`;
+    xHtml+=`<div class="x-lbl"><strong>${g.is_home?'vs':'@'} ${esc(g.opp)}</strong>${esc(g.date.replace(/, \d{4}/,''))}</div>`;
   });
   document.getElementById("plot").innerHTML=html; document.getElementById("xRow").innerHTML=xHtml;
   const g=chart.find(x=>x.game_id===state.selId)||chart[chart.length-1];
   document.getElementById("inspector").innerHTML = state.sport==="NFL" ? `
-    <div><div class="k">Matchup</div><strong>${g.matchup}</strong></div>
-    <div><div class="k">Week</div><strong>${g.date}</strong></div>
+    <div><div class="k">Matchup</div><strong>${esc(g.matchup)}</strong></div>
+    <div><div class="k">Week</div><strong>${esc(g.date)}</strong></div>
     <div><div class="k">Pass</div><strong>${g.comp}/${g.pass_att} · ${g.pass_yds}y (${g.pass_td} TD)</strong></div>
     <div><div class="k">Rush</div><strong>${g.carries} att · ${g.rush_yds}y</strong></div>
     <div><div class="k">Rec</div><strong>${g.rec}/${g.targets} · ${g.rec_yds}y</strong></div>` : `
-    <div><div class="k">Matchup</div><strong>${g.matchup}</strong></div>
-    <div><div class="k">Date</div><strong>${g.date}</strong></div>
+    <div><div class="k">Matchup</div><strong>${esc(g.matchup)}</strong></div>
+    <div><div class="k">Date</div><strong>${esc(g.date)}</strong></div>
     <div><div class="k">MIN</div><strong>${g.min}</strong></div>
     <div><div class="k">PTS/REB/AST</div><strong>${g.pts}/${g.reb}/${g.ast}</strong></div>
     <div><div class="k">FG / 3PT</div><strong>${g.fgm}-${g.fga} / ${g.fg3m}-${g.fg3a}</strong></div>
     <div><div class="k">STL/BLK/TO</div><strong>${g.stl}/${g.blk}/${g.tov}</strong></div>`;
 }
 
-// --- UFC LIVE ESPN TALE OF THE TAPE & BOUT GRADER ---
+// --- UFC LIVE EVENTS, SHIFTING ODDS & SCOUTING REPORT ANALYZER ---
 async function initUFC(){
-  if(!state.ufcCatalog){
-    document.getElementById("ufcBoutDropdown").innerHTML = `<option>Loading live UFC cards &amp; bouts...</option>`;
-    document.getElementById("ufcCardSelect").innerHTML = `<option>Loading cards...</option>`;
-    state.ufcCatalog = await (await fetch("/api/ufc/catalog")).json();
+  if(!state.ufcCatalog) await loadUFCCatalog(false);
+}
 
-    const bouts = state.ufcCatalog.dropdown_bouts || [];
-    document.getElementById("ufcBoutDropdown").innerHTML =
-      `<option value="">— Select an upcoming UFC fight (${bouts.length} scheduled bouts) —</option>` +
-      bouts.map((b, i) => `<option value="${i}">${b.label}</option>`).join("");
+async function loadUFCCatalog(force=false){
+  const keepBout = Boolean(state.ufcA && state.ufcB);
+  document.getElementById("ufcCatalogTime").textContent = force ? "Checking ESPN for newly announced UFC events..." : "Loading live upcoming UFC cards...";
+  state.ufcCatalog = await (await fetch(`/api/ufc/catalog${force?"?refresh=true":""}`)).json();
+  const cards = state.ufcCatalog.cards || [];
+  const bouts = state.ufcCatalog.dropdown_bouts || [];
+  document.getElementById("ufcCatalogTime").textContent = `${cards.length} upcoming cards · ${bouts.length} scheduled bouts · Refreshed ${state.ufcCatalog.refreshed_at || "just now"}`;
 
-    renderUFCCardDropdown();
-    const firstCard = (state.ufcCatalog.cards || [])[0];
-    if(firstCard){
-      document.getElementById("ufcCardSelect").value = firstCard.id;
-      await expandUFCCard(firstCard.id);
-    }
-    if(bouts.length){
-      document.getElementById("ufcBoutDropdown").value = "0";
-      const b = bouts[0];
-      pickUFCBout(b.fighter_a, b.fighter_a_name, b.fighter_b, b.fighter_b_name, b.rounds || 5, false);
-    }
+  document.getElementById("ufcBoutDropdown").innerHTML =
+    `<option value="">— Select an upcoming UFC fight (${bouts.length} scheduled bouts) —</option>` +
+    bouts.map((b, i) => `<option value="${i}">${esc(b.label)}</option>`).join("");
+
+  renderUFCCardDropdown();
+  const firstCard = cards[0];
+  if(firstCard){
+    document.getElementById("ufcCardSelect").value = firstCard.id;
+    await expandUFCCard(firstCard.id);
+  }
+  if(!keepBout && bouts.length){
+    document.getElementById("ufcBoutDropdown").value = "0";
+    const b = bouts[0];
+    pickUFCBout(b.fighter_a, b.fighter_a_name, b.fighter_b, b.fighter_b_name, b.rounds || 5, false);
   }
 }
 
@@ -912,7 +961,7 @@ function renderUFCCardDropdown(){
   );
   const sel = document.getElementById("ufcCardSelect");
   sel.innerHTML = cards.length
-    ? cards.map(c => `<option value="${c.id}">${c.name} (${c.date} · ${c.location||"TBA"})</option>`).join("")
+    ? cards.map(c => `<option value="${c.id}">${esc(c.name)} (${esc(c.date)} · ${esc(c.location||"TBA")})</option>`).join("")
     : `<option value="">No cards match filter</option>`;
   if(cards.length && filter) expandUFCCard(cards[0].id);
 }
@@ -921,19 +970,19 @@ async function expandUFCCard(eventId){
   if(!eventId) return;
   const box = document.getElementById("ufcSelectedCardBouts");
   box.style.display = "block";
-  box.innerHTML = `<span class="sub">Loading all fighters on this UFC card...</span>`;
-  const data = await (await fetch(`/api/ufc/card/${encodeURIComponent(eventId)}`)).json();
+  const localCard = (state.ufcCatalog?.cards||[]).find(c => c.id === eventId);
+  const data = localCard && localCard.bouts ? localCard : await (await fetch(`/api/ufc/card/${encodeURIComponent(eventId)}`)).json();
   state.ufcCardBouts = data.bouts || [];
   if(!state.ufcCardBouts.length){
-    box.innerHTML = `<strong>${data.name}</strong><div class="sub">No bouts posted yet — use Fighter A / Fighter B search below.</div>`;
+    box.innerHTML = `<strong>${esc(data.name)}</strong><div class="sub">No bouts posted yet — use Fighter A / Fighter B search below.</div>`;
     return;
   }
-  box.innerHTML = `<div class="row-between" style="margin-bottom:8px;"><strong>${data.name} — ${state.ufcCardBouts.length} Scheduled Fights</strong><span class="sub">Click any bout to grade</span></div>` +
+  box.innerHTML = `<div class="row-between" style="margin-bottom:8px;"><strong>${esc(data.name)} — ${state.ufcCardBouts.length} Scheduled Fights</strong><span class="sub">Click any bout to grade</span></div>` +
     `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:7px;">` +
     state.ufcCardBouts.map((b, i)=>`
       <button type="button" class="bout-btn" data-bidx="${i}" onclick="onClickCardBout(${i})">
-        <strong>${b.fighter_a_name || b.fighter_a}</strong> vs <strong>${b.fighter_b_name || b.fighter_b}</strong>
-        <div class="sub">${b.division||"UFC Bout"} · ${b.rounds||3} Rds</div>
+        <strong>${esc(b.fighter_a_name || b.fighter_a)}</strong> vs <strong>${esc(b.fighter_b_name || b.fighter_b)}</strong>
+        <div class="sub">${esc(b.division||"UFC Bout")} · ${b.rounds||3} Rds</div>
       </button>`).join("") + `</div>`;
   highlightActiveBout();
 }
@@ -959,7 +1008,7 @@ function searchUFCCorner(side, val){
     const res = await (await fetch(`/api/ufc/search?q=${encodeURIComponent(val.trim())}`)).json();
     const list = res.fighters || [];
     state.ufcCornerHits[side] = list;
-    drop.innerHTML = list.length ? list.map((f,i)=>`<div class="dd-item" onclick="pickCornerUFCFighter('${side}', ${i})"><span>${f.name}</span><span class="sub">${f.division} · ${f.record}</span></div>`).join("") : `<div class="dd-item">No UFC fighter match</div>`;
+    drop.innerHTML = list.length ? list.map((f,i)=>`<div class="dd-item" onclick="pickCornerUFCFighter('${side}', ${i})"><span>${esc(f.name)}</span><span class="sub">${esc(f.division)} · ${esc(f.record)}</span></div>`).join("") : `<div class="dd-item">No UFC fighter match</div>`;
     drop.classList.add("open");
   }, 180);
 }
@@ -973,7 +1022,7 @@ function setUFCFighter(side, fid, name){
   if(side==="a"){ state.ufcA=fid; document.getElementById("ufcSearchA").value=name; document.getElementById("ufcDropA").classList.remove("open"); state.ufcFlagsA=[]; }
   else { state.ufcB=fid; document.getElementById("ufcSearchB").value=name; document.getElementById("ufcDropB").classList.remove("open"); state.ufcFlagsB=[]; }
   document.getElementById("ufcAutoSync").checked = true;
-  renderDualUFCFlags(); refreshUFCMatchup(true);
+  renderDualUFCFlags(); refreshUFCMatchup(true, false);
 }
 
 function pickUFCBout(a, nameA, b, nameB, rds, shouldScroll=true){
@@ -983,64 +1032,98 @@ function pickUFCBout(a, nameA, b, nameB, rds, shouldScroll=true){
   document.getElementById("ufcRounds").value=String(rds);
   state.ufcFlagsA=[]; state.ufcFlagsB=[];
   document.getElementById("ufcAutoSync").checked = true;
-  highlightActiveBout(); renderDualUFCFlags(); refreshUFCMatchup(shouldScroll);
+  highlightActiveBout(); renderDualUFCFlags(); refreshUFCMatchup(shouldScroll, false);
 }
 
 function toggleUFCFighterFlag(side, key){
   if(side==="a"){ state.ufcFlagsA = state.ufcFlagsA.includes(key) ? state.ufcFlagsA.filter(x=>x!==key) : [...state.ufcFlagsA, key]; }
   else { state.ufcFlagsB = state.ufcFlagsB.includes(key) ? state.ufcFlagsB.filter(x=>x!==key) : [...state.ufcFlagsB, key]; }
   document.getElementById("ufcAutoSync").checked = true;
-  renderDualUFCFlags(); refreshUFCMatchup(false);
+  renderDualUFCFlags(); refreshUFCMatchup(false, false);
 }
 function renderDualUFCFlags(){
   document.getElementById("ufcFlagsA").innerHTML = UFC_TAG_DEFS.map(t=>`<button class="chip ${t.t} ${state.ufcFlagsA.includes(t.k)?'active':''}" onclick="toggleUFCFighterFlag('a','${t.k}')">${t.k} (${t.d})</button>`).join("");
   document.getElementById("ufcFlagsB").innerHTML = UFC_TAG_DEFS.map(t=>`<button class="chip ${t.t} ${state.ufcFlagsB.includes(t.k)?'active':''}" onclick="toggleUFCFighterFlag('b','${t.k}')">${t.k} (${t.d})</button>`).join("");
 }
-function onUFCSliderDrag(){ document.getElementById("ufcAutoSync").checked=false; refreshUFCMatchup(false); }
+function onUFCSliderDrag(){ document.getElementById("ufcAutoSync").checked=false; refreshUFCMatchup(false, false); }
 
 function fighterNoteKey(fid){ return `ufc_fighter_tape_${fid}`; }
 function addFighterNote(side){
   const fid = side==="a" ? state.ufcA : state.ufcB;
   const inp = document.getElementById(side==="a" ? "ufcNoteInA" : "ufcNoteInB");
-  const txt = inp.value.trim(); if(!txt) return;
+  const txt = inp.value.trim(); if(!txt || !fid) return;
   const arr = getNotes(fighterNoteKey(fid)); arr.unshift({txt, ts:new Date().toLocaleDateString()});
-  localStorage.setItem(fighterNoteKey(fid), JSON.stringify(arr)); inp.value=""; renderBothFighterNotes();
+  localStorage.setItem(fighterNoteKey(fid), JSON.stringify(arr)); inp.value="";
+  document.getElementById("ufcAutoSync").checked = true;
+  renderBothFighterNotes();
+  refreshUFCMatchup(false, false);
 }
 function delFighterNote(side, idx){
   const fid = side==="a" ? state.ufcA : state.ufcB;
   const arr = getNotes(fighterNoteKey(fid)); arr.splice(idx,1);
-  localStorage.setItem(fighterNoteKey(fid), JSON.stringify(arr)); renderBothFighterNotes();
+  localStorage.setItem(fighterNoteKey(fid), JSON.stringify(arr));
+  document.getElementById("ufcAutoSync").checked = true;
+  renderBothFighterNotes();
+  refreshUFCMatchup(false, false);
 }
 function renderBothFighterNotes(){
   [["a", state.ufcA, "ufcNotesA"],["b", state.ufcB, "ufcNotesB"]].forEach(([side, fid, elId])=>{
     const arr = getNotes(fighterNoteKey(fid));
-    document.getElementById(elId).innerHTML = arr.length ? arr.map((n,i)=>`<div class="scout-item"><span>• ${n.txt} <span class="sub">(${n.ts})</span></span><button class="scout-del" onclick="delFighterNote('${side}',${i})">✕</button></div>`).join("") : `<div class="sub">No saved tape notes yet for this fighter.</div>`;
+    document.getElementById(elId).innerHTML = arr.length ? arr.map((n,i)=>`<div class="scout-item"><span>• ${esc(n.txt)} <span class="sub">(${esc(n.ts)})</span></span><button class="scout-del" onclick="delFighterNote('${side}',${i})">✕</button></div>`).join("") : `<div class="sub">No saved scouting reports yet — type one above and press Enter.</div>`;
   });
 }
 
-async function refreshUFCMatchup(shouldScroll=false){
+function renderUFCSignals(elId, signals){
+  const el = document.getElementById(elId);
+  if(!signals || !signals.length){ el.innerHTML = ""; return; }
+  el.innerHTML = signals.map(s=>`
+    <div class="sig-item">
+      <strong style="color:${s.delta>=0?'#86efac':'#fca5a5'}">${esc(s.category)} (${s.delta>=0?'+':''}${s.delta}%)</strong>
+      <div class="sub">"${esc(s.note)}" — ${esc(s.reason)}</div>
+    </div>`).join("");
+}
+
+async function refreshUFCMatchup(shouldScroll=false, forceOdds=false){
   if(!state.ufcA || !state.ufcB) return;
   const reqId = ++state.ufcReqSeq;
   const loadBar = document.getElementById("ufcLoadingBar");
   loadBar.style.display = "block";
-  loadBar.textContent = `Fetching live ESPN MMA Tale of the Tape & bout logs for ${document.getElementById("ufcSearchA").value} vs. ${document.getElementById("ufcSearchB").value}...`;
+  loadBar.textContent = forceOdds
+    ? "Checking sportsbooks for live UFC odds shifts..."
+    : `Fetching live ESPN MMA Tale of the Tape, odds & bout logs for ${document.getElementById("ufcSearchA").value} vs. ${document.getElementById("ufcSearchB").value}...`;
 
   const autoSync = document.getElementById("ufcAutoSync").checked;
   const wt = Number(document.getElementById("ufcWtSlider").value)/100;
   document.getElementById("ufcWtLbl").textContent = `${Math.round(wt*100)}% / ${Math.round((1-wt)*100)}%`;
   const manualHum = Number(document.getElementById("ufcHumSlider").value);
-  let url = `/api/ufc/matchup?fighter_a=${encodeURIComponent(state.ufcA)}&fighter_b=${encodeURIComponent(state.ufcB)}&rounds=${state.ufcRounds}&numbers_weight=${wt}&flags_a=${encodeURIComponent(state.ufcFlagsA.join(","))}&flags_b=${encodeURIComponent(state.ufcFlagsB.join(","))}`;
-  if(!autoSync) url += `&human_prob_a=${manualHum}`;
+  const notesA = getNotes(fighterNoteKey(state.ufcA)).map(n=>n.txt);
+  const notesB = getNotes(fighterNoteKey(state.ufcB)).map(n=>n.txt);
 
   let d;
-  try { d = await (await fetch(url)).json(); }
-  catch { loadBar.style.display="none"; alert("Network error loading UFC matchup."); return; }
+  try {
+    d = await (await fetch("/api/ufc/matchup", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        fighter_a: state.ufcA,
+        fighter_b: state.ufcB,
+        rounds: state.ufcRounds,
+        numbers_weight: wt,
+        human_prob_a: autoSync ? null : manualHum,
+        flags_a: state.ufcFlagsA,
+        flags_b: state.ufcFlagsB,
+        notes_a: notesA,
+        notes_b: notesB,
+        force_odds: forceOdds
+      })
+    })).json();
+  } catch { loadBar.style.display="none"; alert("Network error loading UFC matchup."); return; }
   if(reqId !== state.ufcReqSeq) return;
   loadBar.style.display = "none";
   if(d.detail){ alert("UFC lookup error: " + d.detail); return; }
 
   state.ufcData = d;
-  const fa = d.fighter_a, fb = d.fighter_b;
+  const fa = d.fighter_a, fb = d.fighter_b, lo = d.live_odds || {available:false};
   const box = document.getElementById("ufcMatchupBox");
   box.style.display="block";
 
@@ -1049,21 +1132,51 @@ async function refreshUFCMatchup(shouldScroll=false){
   document.getElementById("ufcGradeReason").textContent = d.grade_reason;
   document.getElementById("ufcBlend").textContent = `Blended Edge: ${d.fav_name} ${d.fav_blended}%`;
 
-  // ESPN-Style Tale of the Tape Header (Headshots, Records, Flags)
+  // Tale of the Tape Header with Headshots, Flags & Live Shifting Moneylines
   const initA = (fa.name||"A").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
   const initB = (fb.name||"B").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
-  const flagA = fa.flag_url ? `<div class="tot-flag"><img src="${fa.flag_url}" onerror="this.style.display='none'" /><span>${fa.country||""}</span></div>` : (fa.country ? `<div class="tot-flag"><span>${fa.country}</span></div>` : "");
-  const flagB = fb.flag_url ? `<div class="tot-flag" style="justify-content:flex-end"><span>${fb.country||""}</span><img src="${fb.flag_url}" onerror="this.style.display='none'" /></div>` : (fb.country ? `<div class="tot-flag" style="justify-content:flex-end"><span>${fb.country}</span></div>` : "");
+  const mlA = lo.available ? `<span class="ml-pill ${lo.shifted?'shifted':''}">${esc(lo.shift_a_text)}</span>` : "";
+  const mlB = lo.available ? `<span class="ml-pill ${lo.shifted?'shifted':''}">${esc(lo.shift_b_text)}</span>` : "";
+  const flagA = `<div class="tot-flag">${fa.flag_url?`<img src="${fa.flag_url}" onerror="this.style.display='none'" />`:""}<span>${esc(fa.country||"")}</span>${mlA}</div>`;
+  const flagB = `<div class="tot-flag" style="justify-content:flex-end">${mlB}<span>${esc(fb.country||"")}</span>${fb.flag_url?`<img src="${fb.flag_url}" onerror="this.style.display='none'" />`:""}</div>`;
+
   document.getElementById("totHeader").innerHTML = `
     <div class="tot-fighter">
       <div class="tot-pic">${fa.headshot ? `<img src="${fa.headshot}" onerror="this.parentElement.textContent='${initA}'" />` : initA}</div>
-      <div><div style="font-size:1.08rem;font-weight:900">${fa.name}</div><div class="sub">${fa.record||"N/A"} · ${fa.weight||fa.division||"UFC"}</div>${flagA}</div>
+      <div><div style="font-size:1.08rem;font-weight:900">${esc(fa.name)}</div><div class="sub">${esc(fa.record||"N/A")} · ${esc(fa.weight||fa.division||"UFC")}</div>${flagA}</div>
     </div>
     <div class="tot-vs">TALE OF THE TAPE</div>
     <div class="tot-fighter right">
-      <div><div style="font-size:1.08rem;font-weight:900">${fb.name}</div><div class="sub">${fb.record||"N/A"} · ${fb.weight||fb.division||"UFC"}</div>${flagB}</div>
+      <div><div style="font-size:1.08rem;font-weight:900">${esc(fb.name)}</div><div class="sub">${esc(fb.record||"N/A")} · ${esc(fb.weight||fb.division||"UFC")}</div>${flagB}</div>
       <div class="tot-pic">${fb.headshot ? `<img src="${fb.headshot}" onerror="this.parentElement.textContent='${initB}'" />` : initB}</div>
     </div>`;
+
+  // Live Odds & Movement Strip
+  const watchControls = `
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      ${lo.credits_remaining ? `<span class="sub">Credits: ${esc(lo.credits_remaining)}</span>` : ""}
+      <label style="font-size:.74rem;color:var(--muted);cursor:pointer"><input type="checkbox" ${state.ufcWatch?"checked":""} onchange="state.ufcWatch=this.checked" /> Live Watch (5m)</label>
+      <button class="btn-ghost" onclick="refreshUFCMatchup(false, true)">↻ Refresh Odds</button>
+    </div>`;
+
+  if(lo.available){
+    const booksHtml = (lo.books||[]).map(b=>`<span class="pos-badge">${esc(b.book)}: ${esc(b.odds_a)} / ${esc(b.odds_b)}</span>`).join("");
+    document.getElementById("ufcOddsBar").innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="k"><span class="live-dot dot-green"></span>Live Market (${esc(lo.updated_at||"")})</span>
+        <span class="shift-badge ${lo.shifted?'':'steady'}">${lo.shifted?'⚡ ':'● '}${esc(lo.steam_summary)}</span>
+        <span class="sub">No-Vig: <strong>${esc(fa.name)} ${lo.fair_prob_a}%</strong> / <strong>${esc(fb.name)} ${lo.fair_prob_b}%</strong></span>
+      </div>
+      ${watchControls}
+      <div style="width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;">${booksHtml}</div>`;
+  } else {
+    document.getElementById("ufcOddsBar").innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="k"><span class="live-dot dot-amber"></span>Live Odds</span>
+        <span class="sub">${esc(lo.reason || "No live sportsbook odds posted for this bout yet")} ${lo.updated_at ? `(${esc(lo.updated_at)})` : ""}</span>
+      </div>
+      ${watchControls}`;
+  }
 
   document.getElementById("tapeBody").innerHTML = d.tape.map(t=>{
     const isNumValid = t.metric === "MONTHS OUT OF CAGE"
@@ -1072,7 +1185,7 @@ async function refreshUFCMatchup(shouldScroll=false){
     const valid = t.better !== "none" && isNumValid;
     const aWin = valid && (t.better==="high" ? t.a > t.b : t.a < t.b);
     const bWin = valid && (t.better==="high" ? t.b > t.a : t.b < t.a);
-    return `<div class="tape-row"><div class="tape-a ${aWin?'green':''}">${t.a_disp ?? t.a}</div><div class="tape-m">${t.metric}</div><div class="tape-b ${bWin?'green':''}">${t.b_disp ?? t.b}</div></div>`;
+    return `<div class="tape-row"><div class="tape-a ${aWin?'green':''}">${esc(t.a_disp ?? t.a)}</div><div class="tape-m">${esc(t.metric)}</div><div class="tape-b ${bWin?'green':''}">${esc(t.b_disp ?? t.b)}</div></div>`;
   }).join("");
   document.getElementById("ufcSources").textContent = `Data: ${fa.name} (${fa.stats_source||"Live ESPN MMA"}) · ${fb.name} (${fb.stats_source||"Live ESPN MMA"})`;
 
@@ -1107,15 +1220,17 @@ async function refreshUFCMatchup(shouldScroll=false){
 
   document.getElementById("ufcCmpBody").innerHTML = (d.comparison||[]).map(c=>`
     <tr>
-      <td><strong>${c.factor}</strong></td>
-      <td style="color:#93c5fd">${c.numbers_view}</td>
-      <td style="color:#fdba74">${c.human_view}</td>
-      <td class="${c.winner==='a'?'blue':(c.winner==='b'?'green':'sub')}" style="font-weight:800">${c.edge}</td>
+      <td><strong>${esc(c.factor)}</strong></td>
+      <td style="color:#93c5fd">${esc(c.numbers_view)}</td>
+      <td style="color:#fdba74">${esc(c.human_view)}</td>
+      <td class="${c.winner==='a'?'blue':(c.winner==='b'?'green':'sub')}" style="font-weight:800">${esc(c.edge)}</td>
     </tr>`).join("");
 
   document.getElementById("ufcBtnA").textContent=fa.name;
   document.getElementById("ufcBtnB").textContent=fb.name;
   renderBothFighterNotes();
+  renderUFCSignals("ufcSignalsA", d.scouting_signals_a);
+  renderUFCSignals("ufcSignalsB", d.scouting_signals_b);
   renderUFCChart();
   if(shouldScroll) box.scrollIntoView({behavior:"smooth", block:"start"});
 }
@@ -1137,19 +1252,31 @@ function renderUFCChart(){
   const maxV = Math.max(line*1.25, ...vals, 1);
   document.getElementById("ufcChartTitle").textContent = `${f.name} — Recent UFC Bouts (${st.toUpperCase()} vs ${line})`;
   if(!bouts.length){
-    document.getElementById("ufcPlot").innerHTML=`<div class='placeholder' style='width:100%'>No recent completed UFC bout logs returned for ${f.name} (${f.stats_source||"ESPN MMA"}).</div>`;
+    document.getElementById("ufcPlot").innerHTML=`<div class='placeholder' style='width:100%'>No recent completed UFC bout logs returned for ${esc(f.name)} (${esc(f.stats_source||"ESPN MMA")}).</div>`;
     document.getElementById("ufcXRow").innerHTML=""; return;
   }
   let html=`<div class="line-bar" style="bottom:${Math.min(95,(line/maxV)*100)}%"><span class="line-tag">Line ${line}</span></div>`, xHtml="";
   bouts.forEach(b=>{
     const v=Number(b[st]||0), cls=v===line?"push":(v>line?"hit":"miss");
     html+=`<div class="bar-col"><div style="font-size:.78rem;font-weight:800;margin-bottom:3px">${v}</div><div class="bar ${cls}" style="height:${Math.max(4,(v/maxV)*100)}%"></div></div>`;
-    xHtml+=`<div class="x-lbl"><strong>vs ${b.opp}</strong>${b.res} · ${b.date}</div>`;
+    xHtml+=`<div class="x-lbl"><strong>vs ${esc(b.opp)}</strong>${esc(b.res)} · ${esc(b.date)}</div>`;
   });
   document.getElementById("ufcPlot").innerHTML=html; document.getElementById("ufcXRow").innerHTML=xHtml;
 }
 
 function renderFlags(){ document.getElementById("flagRow").innerHTML = PROP_FLAGS.map(f=>`<button class="chip ${state.flags.includes(f)?'active':''}" onclick="toggleFlag('${f}')">${f}</button>`).join(""); }
+
+// Background live-watch poll (every 5 min when checked) & auto-discovery of newly announced UFC cards (every 15 min)
+setInterval(() => {
+  if(document.hidden) return;
+  if(state.sport === "UFC" && state.ufcWatch && state.ufcA && state.ufcB) refreshUFCMatchup(false, true);
+  else if(state.sport !== "UFC" && state.propWatch && state.player) forceRefreshPropOdds();
+}, 300000);
+
+setInterval(() => {
+  if(!document.hidden && state.sport === "UFC") loadUFCCatalog(true);
+}, 900000);
+
 renderQuick();
 renderFlags();
 loadActiveSlate();

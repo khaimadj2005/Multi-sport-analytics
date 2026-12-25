@@ -1,4 +1,4 @@
-"""Live-first ESPN MMA / UFC provider: Tale of the Tape, headshots, flags & bout logs."""
+"""Live-first ESPN MMA / UFC provider: Tale of the Tape, headshots, flags, bout logs & 240-day card auto-refresh."""
 
 from __future__ import annotations
 
@@ -7,9 +7,10 @@ import re
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -19,11 +20,20 @@ CACHE_DIR.mkdir(exist_ok=True)
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 CACHE_TTL = 1800
+CARDS_TTL = 900  # Auto-check ESPN for newly announced UFC cards every 15 minutes
 MEM_CACHE: dict[str, tuple[float, Any]] = {}
 UFCSTATS_DOWN_UNTIL = 0.0
 
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
+
+
+def _now_est_str() -> str:
+    try:
+        dt = datetime.now(ZoneInfo("America/New_York"))
+    except Exception:
+        dt = datetime.now(timezone(timedelta(hours=-5)))
+    return dt.strftime("%I:%M %p %Z").lstrip("0")
 
 
 def _norm(text: str) -> str:
@@ -104,7 +114,6 @@ def _parse_clock_mins(rd: int, clock: str) -> float:
     if ":" in str(clock or ""):
         parts = str(clock).split(":", 1)
         mm, ss = _to_int(parts[0], 0) or 0, _to_int(parts[1], 0) or 0
-        # ESPN MMA clock usually counts elapsed time in the round
         return round((rd - 1) * 5.0 + min(5.0, mm + ss / 60.0), 1)
     return round(rd * 5.0, 1)
 
@@ -269,7 +278,7 @@ def _enrich_ufcstats_nonblocking(name: str, profile: dict[str, Any]) -> None:
         return
     ch = words[-1][0]
     try:
-        r = SESSION.get(f"http://ufcstats.com/statistics/fighters", params={"char": ch, "page": "all"}, timeout=3)
+        r = SESSION.get("http://ufcstats.com/statistics/fighters", params={"char": ch, "page": "all"}, timeout=3)
         if not r.ok:
             UFCSTATS_DOWN_UNTIL = time.time() + 600
             return
@@ -353,7 +362,6 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
     name = str(core.get("displayName") or ath_web.get("displayName") or fallback_name or f"Fighter {espn_id}")
     nickname = str(core.get("nickname") or ath_web.get("nickname") or "")
 
-    # Follow $ref for statistics/records if direct endpoints were empty
     if not stats_raw and (core.get("statistics") or {}).get("$ref"):
         stats_raw = _get_json(core["statistics"]["$ref"], timeout=6)
     if not rec_raw and (core.get("records") or {}).get("$ref"):
@@ -361,7 +369,6 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
     if not evlog_raw and (core.get("eventlog") or {}).get("$ref"):
         evlog_raw = _get_json(core["eventlog"]["$ref"], timeout=6)
 
-    # Extract Record
     record = "N/A"
     rec_items = rec_raw.get("items") or []
     if rec_items:
@@ -369,7 +376,6 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
     elif ath_web.get("record"):
         record = str(ath_web["record"])
 
-    # Extract Bio / Physicals
     age = _to_int(core.get("age") or ath_web.get("age"), None) or _calc_age_from_iso(str(core.get("dateOfBirth") or "")) or 0
     height = _format_height(core.get("displayHeight") or ath_web.get("displayHeight") or core.get("height") or ath_web.get("height"))
     weight = _format_weight(core.get("displayWeight") or ath_web.get("displayWeight") or core.get("weight") or ath_web.get("weight"))
@@ -386,7 +392,6 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
     hs_obj = core.get("headshot") or ath_web.get("headshot") or {}
     headshot = str(hs_obj.get("href") if isinstance(hs_obj, dict) else hs_obj or f"https://a.espncdn.com/i/headshots/mma/players/full/{espn_id}.png")
 
-    # Extract Career Statistics from both Core Statistics & Web v3 statsSummary
     flat_stats: dict[str, float] = {}
     _collect_stats_dict(stats_raw, flat_stats)
     _collect_stats_dict(ath_web.get("statsSummary"), flat_stats)
@@ -401,7 +406,6 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
     td_def = _pick_stat(flat_stats, ["takedowndefense", "tddef"])
     sub_avg = _pick_stat(flat_stats, ["submissionavg", "submissionsper15min", "subavg", "submissionaverage"])
 
-    # Normalize 0-1 decimal percentages to 0-100 if needed
     if str_acc is not None and 0 < str_acc <= 1.0:
         str_acc = round(str_acc * 100.0, 2)
     if td_acc is not None and 0 < td_acc <= 1.0:
@@ -411,7 +415,6 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
     if td_def is not None and 0 < td_def <= 1.0:
         td_def = round(td_def * 100.0, 1)
 
-    # Fetch recent completed bout logs in parallel
     ev_items = ((evlog_raw.get("events") or {}).get("items") or [])[:8]
     bouts: list[dict[str, Any]] = []
     if ev_items:
@@ -420,7 +423,6 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
         bouts = [b for b in fetched if b is not None]
         bouts.sort(key=lambda b: b.get("iso_date", ""), reverse=True)
 
-    # Derive missing rate stats from real bout logs if ESPN career summary omitted them
     tot_mins = sum(b["mins"] for b in bouts)
     if tot_mins > 0:
         tot_sig = sum(b["sig"] for b in bouts)
@@ -491,7 +493,6 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
         "bouts": bouts,
     }
 
-    # Optional non-blocking UFCStats enrichment (3s cap) if any defensive stat is still 0
     if not profile["sapm"] or not profile["str_def"] or not profile["slpm"]:
         _enrich_ufcstats_nonblocking(name, profile)
 
@@ -500,16 +501,16 @@ def _fetch_espn_fighter(espn_id: str, fallback_name: str = "") -> dict[str, Any]
     return profile
 
 
-def _fetch_espn_upcoming_cards() -> list[dict[str, Any]]:
+def _fetch_espn_upcoming_cards(force_refresh: bool = False) -> list[dict[str, Any]]:
     now = time.time()
-    if "upcoming_cards" in MEM_CACHE and (now - MEM_CACHE["upcoming_cards"][0]) < CACHE_TTL:
+    if not force_refresh and "upcoming_cards" in MEM_CACHE and (now - MEM_CACHE["upcoming_cards"][0]) < CARDS_TTL:
         return MEM_CACHE["upcoming_cards"][1]
 
     start = datetime.now().strftime("%Y%m%d")
-    end = (datetime.now() + timedelta(days=120)).strftime("%Y%m%d")
+    end = (datetime.now() + timedelta(days=240)).strftime("%Y%m%d")
     data = _get_json(
         "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-        params={"dates": f"{start}-{end}"},
+        params={"dates": f"{start}-{end}", "limit": 200},
         timeout=10,
     )
 
@@ -535,7 +536,6 @@ def _fetch_espn_upcoming_cards() -> list[dict[str, Any]]:
             n1 = str(a1.get("displayName") or a1.get("fullName") or "").strip()
             if not n0 or not n1:
                 continue
-            # FIX: ESPN stores the athlete ID at the competitor level (c0["id"])!
             id0 = str(c0.get("id") or a0.get("id") or "")
             id1 = str(c1.get("id") or a1.get("id") or "")
             div = str((comp.get("type") or {}).get("abbreviation") or (comp.get("type") or {}).get("text") or "UFC Bout")
@@ -554,12 +554,13 @@ def _fetch_espn_upcoming_cards() -> list[dict[str, Any]]:
         loc = ", ".join(p for p in [addr.get("city"), addr.get("state") or addr.get("country")] if p) or str(venue.get("fullName") or "TBA")
         cards.append({"id": ev_id, "name": name, "date": dt_label, "location": loc, "source": "Live ESPN UFC", "bouts": bouts})
 
-    MEM_CACHE["upcoming_cards"] = (now, cards)
-    return cards
+    if cards:
+        MEM_CACHE["upcoming_cards"] = (now, cards)
+    return cards or (MEM_CACHE["upcoming_cards"][1] if "upcoming_cards" in MEM_CACHE else [])
 
 
-def get_ufc_catalog() -> dict[str, Any]:
-    cards = _fetch_espn_upcoming_cards()
+def get_ufc_catalog(force_refresh: bool = False) -> dict[str, Any]:
+    cards = _fetch_espn_upcoming_cards(force_refresh=force_refresh)
     dropdown_bouts: list[dict[str, Any]] = []
     for c in cards:
         for b in c.get("bouts") or []:
@@ -570,7 +571,11 @@ def get_ufc_catalog() -> dict[str, Any]:
                 "label": f"{c['name']} ({c['date']}) — {b['fighter_a_name']} vs. {b['fighter_b_name']}",
                 **b,
             })
-    return {"cards": cards, "dropdown_bouts": dropdown_bouts}
+    return {
+        "cards": cards,
+        "dropdown_bouts": dropdown_bouts,
+        "refreshed_at": _now_est_str(),
+    }
 
 
 def get_ufc_card_bouts(event_id: str) -> dict[str, Any]:

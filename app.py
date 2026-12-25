@@ -199,3 +199,5 @@ def ufc_matchup(
         flags_a=fa_list,
         flags_b=fb_list,
     )
+from live_upgrades import attach_live_upgrades
+attach_live_upgrades(app)
